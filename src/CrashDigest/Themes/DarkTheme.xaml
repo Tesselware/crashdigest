@@ -1,0 +1,43 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#151821" />
+    <SolidColorBrush x:Key="RailBrush" Color="#1C202B" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#1C202B" />
+    <SolidColorBrush x:Key="SurfaceMutedBrush" Color="#242A37" />
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#2A3243" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#343C4B" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F1F4F9" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#B7C0CF" />
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#8994A6" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#8C8BFF" />
+    <SolidColorBrush x:Key="AccentDarkBrush" Color="#B2B1FF" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#30305F" />
+    <SolidColorBrush x:Key="CriticalBrush" Color="#FF8094" />
+    <SolidColorBrush x:Key="CriticalSoftBrush" Color="#4D2730" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#F5B968" />
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="#4A3922" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#6DD9A0" />
+    <SolidColorBrush x:Key="SuccessSoftBrush" Color="#214335" />
+    <DropShadowEffect x:Key="CardShadow" BlurRadius="22" ShadowDepth="4" Opacity="0.22" Color="#000000" />
+
+    <Style x:Key="BodyTextStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="TitleTextStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource BodyTextStyle}"><Setter Property="FontSize" Value="26" /><Setter Property="FontWeight" Value="SemiBold" /></Style>
+    <Style x:Key="SectionTitleStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource BodyTextStyle}"><Setter Property="FontSize" Value="17" /><Setter Property="FontWeight" Value="SemiBold" /></Style>
+    <Style x:Key="CaptionTextStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource BodyTextStyle}"><Setter Property="FontSize" Value="12" /><Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" /></Style>
+    <Style x:Key="ButtonBaseStyle" TargetType="{x:Type Button}">
+        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI" /><Setter Property="FontSize" Value="13" /><Setter Property="Cursor" Value="Hand" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Padding" Value="12,8" /><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="{x:Type Button}"><Border x:Name="ButtonChrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" /></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonChrome" Property="Opacity" Value="0.88" /></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonChrome" Property="Opacity" Value="0.72" /></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="ButtonChrome" Property="Opacity" Value="0.42" /></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="PrimaryButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonBaseStyle}"><Setter Property="Background" Value="{DynamicResource AccentBrush}" /><Setter Property="Foreground" Value="#17182D" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Padding" Value="16,10" /></Style>
+    <Style x:Key="SecondaryButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonBaseStyle}"><Setter Property="Background" Value="{DynamicResource SurfaceMutedBrush}" /><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" /><Setter Property="BorderThickness" Value="1" /></Style>
+    <Style x:Key="IconButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonBaseStyle}"><Setter Property="Width" Value="34" /><Setter Property="Height" Value="30" /><Setter Property="Padding" Value="0" /><Setter Property="HorizontalContentAlignment" Value="Center" /><Setter Property="VerticalContentAlignment" Value="Center" /><Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" /></Style>
+    <Style x:Key="NavButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonBaseStyle}"><Setter Property="HorizontalContentAlignment" Value="Left" /><Setter Property="Padding" Value="12,10" /><Setter Property="Margin" Value="0,2" /><Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" /></Style>
+    <Style x:Key="SearchBoxStyle" TargetType="{x:Type TextBox}"><Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI" /><Setter Property="FontSize" Value="13" /><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" /><Setter Property="Background" Value="{DynamicResource SurfaceMutedBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" /><Setter Property="BorderThickness" Value="1" /><Setter Property="Padding" Value="32,8,10,8" /><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="{x:Type TextBox}"><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8"><ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" /></Border></ControlTemplate></Setter.Value></Setter></Style>
+    <Style x:Key="ProgressBarStyle" TargetType="{x:Type ProgressBar}"><Setter Property="Height" Value="6" /><Setter Property="Background" Value="{DynamicResource SurfaceMutedBrush}" /><Setter Property="Foreground" Value="{DynamicResource AccentBrush}" /></Style>
+    <Style x:Key="ListBoxStyle" TargetType="{x:Type ListBox}"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Padding" Value="0" /><Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" /></Style>
+    <Style x:Key="ListBoxItemStyle" TargetType="{x:Type ListBoxItem}"><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="Padding" Value="0" /><Setter Property="Margin" Value="0,0,0,6" /><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="{x:Type ListBoxItem}"><Border x:Name="RowBorder" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="10" Padding="2"><ContentPresenter /></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="RowBorder" Property="Background" Value="{DynamicResource SurfaceHoverBrush}" /></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="RowBorder" Property="Background" Value="{DynamicResource AccentSoftBrush}" /><Setter TargetName="RowBorder" Property="BorderBrush" Value="{DynamicResource AccentBrush}" /></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+</ResourceDictionary>

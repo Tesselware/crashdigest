@@ -1,0 +1,21 @@
+{
+  "brand": "Tesselware Labs",
+  "product": "18-crashdigest",
+  "version": "0.1.0",
+  "platform": "win-x64",
+  "artifacts": [
+    {
+      "kind": "portable-zip",
+      "path": "release\\CrashDigest-0.1.0-win-x64-portable.zip",
+      "sha256": "D762798C1EF42931D739160853E9D4EEE9B6B2D1141836EA5E060648498180CC",
+      "bytes": 113657
+    },
+    {
+      "kind": "installer-exe",
+      "path": "release\\installer\\CrashDigest-0.1.0-setup.exe",
+      "sha256": "B343EC508E85773FDA7AE199DE5CA812B459A34A27726DC53A14B6A645283848",
+      "bytes": 2186383
+    }
+  ],
+  "generatedAt": "2026-12-26T04:08:58.6679613Z"
+}

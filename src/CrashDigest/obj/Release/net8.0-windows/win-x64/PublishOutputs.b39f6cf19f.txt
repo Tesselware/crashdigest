@@ -1,0 +1,5 @@
+A:\20ads\18-crashdigest\release\publish\CrashDigest-0.1.0-win-x64\Tesselware.CrashDigest.exe
+A:\20ads\18-crashdigest\release\publish\CrashDigest-0.1.0-win-x64\Tesselware.CrashDigest.dll
+A:\20ads\18-crashdigest\release\publish\CrashDigest-0.1.0-win-x64\Tesselware.CrashDigest.deps.json
+A:\20ads\18-crashdigest\release\publish\CrashDigest-0.1.0-win-x64\Tesselware.CrashDigest.runtimeconfig.json
+A:\20ads\18-crashdigest\release\publish\CrashDigest-0.1.0-win-x64\Tesselware.CrashDigest.pdb
