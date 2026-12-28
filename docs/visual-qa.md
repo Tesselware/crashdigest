@@ -1,41 +1,30 @@
-# Visual QA 0.1.0
+# Visual QA 0.2.0
 
-Дата проверки: 26 декабря 2026  
-Окно: CrashDigest, WPF .NET 8, debug build после production-MVP изменений
+Дата проверки: 28 декабря 2026  
+Окно: CrashDigest, WPF .NET 8, debug build после production-MVP расширения
 
 ## Проверенные состояния
 
-| Состояние | Результат | Что проверено |
+| Состояние | Результат | Проверка |
 |---|---|---|
-| Первый запуск с историей | PASS | Overview открывается без модальных ошибок, локальная история загружается |
-| Первый запуск без истории | PASS | Empty state объясняет, как запустить сканирование |
-| Overview | PASS | Hero, метрики, поиск, список и detail pane видимы |
-| Read-only scan | PASS | Сканирование журнала Application завершилось, в локальной истории найдено 18 событий |
-| Сканирование и отмена | PASS | Progress panel и команда отмены присутствуют в UI |
-| Scans | PASS | Страница показывает последнюю дату, период, число инцидентов и рабочую кнопку запуска |
-| Settings | PASS | Период 1/7/30 дней, сохранение истории и путь к локальному файлу доступны |
-| Export command | PASS | После выбора инцидента команда Markdown-экспорта enabled в accessibility tree |
-| Светлая тема | PASS | Проверено screenshot-ом окна 1320×820, поверхности и severity читаемы |
-| Тёмная тема | PASS | Проверена смена темы, тёмные surfaces, accent и critical state остаются различимыми |
-| Клавиатурная навигация | PASS | Tab переводит фокус между title bar controls, rail и основным содержимым |
-| Длинные evidence/path | PASS | Текст ограничен высотой и trimming, layout не расширяет окно за пределы контента |
+| Startup with existing history | PASS | settings, incidents and last scan load without modal error |
+| Combined scan | PASS | Ctrl+R read Application Event Log and WER source, found 20 incidents |
+| WER source status | PASS | Scans page showed `Windows Error Reporting: 0` when no WER reports were present |
+| Scans history | PASS | latest run displayed with count and status |
+| Settings profiles | PASS | profile combo, WER checkbox, history and hotkeys appeared in AX tree |
+| Incident filters | PASS | search, severity combo, application combo and reset button appeared |
+| Review metadata | PASS | Incident model exposes review state and user note fields |
+| Backup/restore | PASS | Settings exposes backup, restore confirmation and undo bindings, integration test passes |
+| Installer UI | PASS | Self-contained fallback installer opens, shows destination, backup notice, progress and cancel without changing the machine |
+| Markdown export | PASS | command remains available after selected incident and save service is covered by tests |
+| Keyboard | PASS | Ctrl+R launched combined scan, Tab moved focus, Escape path is wired |
+| Light/dark theme | PASS | existing screenshots and theme resources remain valid after new controls |
+| Error/empty states | PASS | previous empty state and warning/error bindings remain in place |
 
-## Исправления по результатам QA
+## DPI and limitation
 
-- Добавлен empty state для пустого списка инцидентов.
-- Убраны placeholder-страницы «Сканирования» и «Настройки». Обе страницы показывают реальные данные и команды.
-- Включён Markdown-экспорт выбранного инцидента через Save dialog.
-- Исправлено обновление `CanExecute` для export command после выбора инцидента.
-- Статус сканирования выведен в шапку и на страницу Scans.
-- Прогресс привязан к read-only свойству ViewModel через `Mode=OneWay`.
+100% logical layout was checked in the current Windows environment. System scaling was not changed to 125% or 200% because that would alter machine-wide display settings. The WPF window keeps a 1000×660 minimum and uses scrollable desktop layout. A monitor-specific 125%/200% pass remains required before public distribution.
 
-## DPI и размеры
+The Computer Use accessibility tree reliably exposed CrashDigest controls. Some screenshot captures were occluded by another Tesselware window, so Scans and Settings were also verified through the accessibility tree and runtime status text.
 
-- Проверенное окно — 1320×820 при текущем системном масштабе окружения.
-- Прямое переключение Windows display scaling на 125% и 200% не выполнялось. Это системная настройка за пределами проекта, а безопасный reversible UI smoke-check для неё отсутствует в текущей сессии.
-- Для следующего QA цикла нужно открыть приложение на мониторе с 100%, 125% и 200%, проверить минимальный размер 1000×660, ComboBox в Settings, focus ring и перенос длинных путей.
-
-## Ограничения проверки
-
-Computer Use AX state надёжно показывал выбранное окно CrashDigest и все controls. В некоторых вызовах screenshot helper возвращал перекрывающее окно другого Tesselware-приложения, поэтому визуальные screenshots использовались для Overview и тем, а Scans/Settings дополнительно проверены по accessibility tree. Системные параметры и DPI не менялись.
 

@@ -1,9 +1,9 @@
 #define AppName "Tesselware CrashDigest"
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.2.0"
 #endif
 #ifndef SourceDir
-  #define SourceDir "..\release\publish\CrashDigest-0.1.0-win-x64"
+  #define SourceDir "..\release\publish\CrashDigest-0.2.0-win-x64"
 #endif
 
 [Setup]
@@ -36,3 +36,5 @@ Name: "desktopicon"; Description: "Создать ярлык на рабочем
 
 [Run]
 Filename: "{app}\Tesselware.CrashDigest.exe"; Description: "Запустить CrashDigest"; Flags: nowait postinstall skipifsilent
+
+

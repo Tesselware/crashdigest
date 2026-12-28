@@ -24,14 +24,14 @@ jobs:
           dotnet test .\CrashDigest.slnx --configuration Release --no-build
       - name: Package portable ZIP
         shell: pwsh
-        run: .\scripts\package.ps1 -Version 0.1.0
+        run: .\scripts\package.ps1 -Version 0.2.0
       - name: Build installer when Inno Setup is available
         shell: pwsh
-        run: .\scripts\build-installer.ps1 -Version 0.1.0
+        run: .\scripts\build-installer.ps1 -Version 0.2.0
       - name: Upload release artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: CrashDigest-0.1.0-win-x64
+          name: CrashDigest-0.2.0-win-x64
           path: |
             release/*.zip
             release/installer/*
@@ -40,3 +40,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: release/*.zip
+

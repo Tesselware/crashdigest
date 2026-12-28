@@ -2,7 +2,7 @@
 param(
     [string]$Configuration = "Release",
     [string]$Runtime = "win-x64",
-    [string]$Version = "0.1.0",
+    [string]$Version = "0.2.0",
     [switch]$SelfContained
 )
 
@@ -20,3 +20,4 @@ $zip = Join-Path $root ("release\CrashDigest-{0}-{1}-portable.zip" -f $Version, 
 if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
 Compress-Archive -Path (Join-Path $staging "*") -DestinationPath $zip -CompressionLevel Optimal
 Write-Host ("Packaged: {0}" -f $zip)
+

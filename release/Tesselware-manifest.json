@@ -1,21 +1,34 @@
 {
   "brand": "Tesselware Labs",
-  "product": "18-crashdigest",
-  "version": "0.1.0",
+  "product": "CrashDigest",
+  "version": "0.2.0",
   "platform": "win-x64",
   "artifacts": [
     {
       "kind": "portable-zip",
-      "path": "release\\CrashDigest-0.1.0-win-x64-portable.zip",
-      "sha256": "D762798C1EF42931D739160853E9D4EEE9B6B2D1141836EA5E060648498180CC",
-      "bytes": 113657
+      "path": "release\\CrashDigest-0.2.0-win-x64-portable.zip",
+      "sha256": "127D444298A3318050693ED12DAA048E087EA075F30CD1E860917EE6CE222942",
+      "bytes": 146170
     },
     {
       "kind": "installer-exe",
-      "path": "release\\installer\\CrashDigest-0.1.0-setup.exe",
-      "sha256": "B343EC508E85773FDA7AE199DE5CA812B459A34A27726DC53A14B6A645283848",
-      "bytes": 2186383
+      "path": "release\\installer\\CrashDigest-0.2.0-setup.exe",
+      "sha256": "16FBE09F3B1FF40A8621F7A926A16BB324DB060722F9F789D3D78C920E69B018",
+      "bytes": 161868938
+    },
+    {
+      "kind": "installer-source",
+      "path": "installer\\CrashDigest.iss",
+      "compiler": "Inno Setup 6 not installed in this environment",
+      "sha256": "523EC1666AF745BB2A714B2C0E70CDD3B71CEE634CD2E04C412811C3A53D6748",
+      "bytes": 1300
+    },
+    {
+      "kind": "fallback-installer-source",
+      "path": "installer\\CrashDigestInstaller\\CrashDigestInstaller.csproj",
+      "sha256": "7D3CB5D53FF8475863BE97FB27F82E0377AF4525221CD8C32D18EB00A5EAA642",
+      "bytes": 796
     }
   ],
-  "generatedAt": "2026-12-26T04:08:58.6679613Z"
+  "generatedAt": "2026-12-28T08:21:56.933606Z"
 }

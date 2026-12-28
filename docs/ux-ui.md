@@ -1,50 +1,34 @@
-# UX/UI-план
+# UX/UI plan 0.2.0
 
-## Визуальный язык
+## Core screens
 
-CrashDigest использует плотный Windows 11 Fluent-интерфейс с локальными surface cards, мягкими границами и violet-blue акцентом Tesselware Labs. Слоган бренда появляется в rail, чтобы связать продукт с общей зонтичной системой утилит.
+Overview показывает summary, metrics, search, последние incidents и detail pane. Incidents добавляет search, severity filter, application filter и reset. Scans показывает progress, source breakdown и историю запусков. Settings показывает profiles, WER toggle, history, hotkeys и локальные пути.
 
-- Базовый шрифт — Segoe UI Variable.
-- Светлая тема — фон `#F4F7FB`, белые поверхности, текст `#182230`.
-- Тёмная тема — фон `#151821`, поверхности `#1C202B`, текст `#F1F4F9`.
-- Accent — холодный violet-blue, severity использует отдельные red/orange/green токены.
-- Карточки используют радиусы 12–16 px и мягкую тень.
-- Цвет severity сопровождается текстовой меткой и glyph.
+## States
 
-## Экраны MVP
+- first run without history
+- scanning by source with progress
+- WER unavailable or denied
+- empty event log
+- duplicate incident correlation
+- reviewed incident with note
+- long evidence and local path truncation
+- export success or save error
+- corrupted settings or history file
+- light/dark theme
 
-### Обзор
+## Keyboard
 
-Показывает заголовок периода, кнопку «Сканировать сейчас», hero-card с объяснением продукта, три метрики, поиск и последние инциденты. Правая панель показывает выбранный инцидент, его severity, faulting module, код события и evidence.
+Ctrl+R запускает scan. Ctrl+E открывает export selected incident. Ctrl+K переводит фокус в search. Escape отменяет текущий scan. Tab проходит по title bar, rail, filters, list и detail controls.
 
-### Инциденты
+## Accessibility
 
-Плотный список записей из журнала Application с поиском по приложению, модулю, коду ошибки и summary. Нажатие на запись меняет выбранный incident в ViewModel.
+Severity сопровождается текстом и glyph. Focus остаётся видимым в light/dark themes. Search and filter controls имеют accessibility IDs. Review checkbox, note field и save command представлены в AX tree.
 
-### Сканирования и настройки
+## Responsive desktop layout
 
-Страница «Сканирования» показывает последнюю дату, период, число инцидентов, прогресс и кнопку запуска. Страница «Настройки» управляет периодом 1/7/30 дней, сохранением истории и показывает локальный путь.
+Окно поддерживает 1000×660 как минимальный размер. При compact width основная колонка сохраняет вертикальную прокрутку. Mobile layout не является целью WPF desktop продукта.
 
-## Состояния
+## Privacy copy
 
-- Первый запуск без истории.
-- Сканирование в процессе с progress bar и кнопкой «Отменить».
-- Сканирование завершено без событий.
-- События найдены.
-- Один или несколько источников недоступны.
-- Ошибка операции с восстановительным текстом.
-- Длинное имя приложения и длинное evidence с обрезкой.
-- Светлая и тёмная тема.
-
-## Клавиатурная навигация
-
-Порядок Tab идёт от title bar к rail, к кнопке сканирования, поиску, списку и detail pane. Все действия доступны через стандартные кнопки WPF. Контролы окна имеют ToolTip и AutomationProperties для будущего UI Automation слоя. Клавиша Enter активирует сфокусированную кнопку, Escape может использоваться для отмены сканирования после добавления глобального input scope.
-
-## Copy
-
-Основные тексты написаны по-русски и не зашиты в сервисы. Ресурсные ключи локализации появятся при добавлении английской версии. Тон спокойный, без лишних предупреждений и без обещаний причины, если confidence ещё не вычисляется.
-
-## Visual QA
-
-Проверить при следующей итерации окна 1360×820, 1280×720 и минимальный размер 1000×660. Обязательно проверить contrast в обеих темах, видимый focus ring, длинные имена модулей, пустой журнал и отмену сканирования.
-
+Settings явно показывает локальный storage path. Export остаётся на выбранном пользователем диске. Evidence может содержать пути Windows, поэтому перед передачей отчёта нужен ручной review.

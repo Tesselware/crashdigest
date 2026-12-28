@@ -4,3 +4,11 @@ release/**/*.exe
 artifacts/**/*.zip
 artifacts/**/*.exe
 
+
+**/bin/
+**/obj/
+*.log
+release/publish/
+
+artifacts/
+

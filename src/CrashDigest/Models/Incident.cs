@@ -18,7 +18,9 @@ public sealed record Incident(
     string Summary,
     string Source,
     string? ErrorCode,
-    string Evidence)
+    string Evidence,
+    bool IsReviewed = false,
+    string UserNote = "")
 {
     public string SeverityLabel => Severity switch
     {
@@ -37,4 +39,6 @@ public sealed record Incident(
     public string OccurredAtLabel => OccurredAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm");
 
     public string ErrorCodeLabel => string.IsNullOrWhiteSpace(ErrorCode) ? "Код не указан" : ErrorCode;
+
+    public string ReviewLabel => IsReviewed ? "Проверено" : "Требует проверки";
 }

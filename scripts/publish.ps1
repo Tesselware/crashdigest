@@ -2,7 +2,7 @@
 param(
     [string]$Configuration = "Release",
     [string]$Runtime = "win-x64",
-    [string]$Version = "0.1.0",
+    [string]$Version = "0.2.0",
     [switch]$SelfContained
 )
 
@@ -24,3 +24,4 @@ if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed with exit code $LASTEXIT
 Compress-Archive -Path (Join-Path $output "*") -DestinationPath $zip -CompressionLevel Optimal
 Write-Host ("Published: {0}" -f $output)
 Write-Host ("Portable ZIP: {0}" -f $zip)
+

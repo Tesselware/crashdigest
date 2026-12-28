@@ -97,7 +97,12 @@ public sealed class WindowsEventLogScanner : IIncidentScanner
             DateTimeOffset.Now,
             eventsRead,
             warnings.Count,
-            warnings.Count == 0 ? null : string.Join(" ", warnings));
+            warnings.Count == 0 ? null : string.Join(" ", warnings),
+            null,
+            new Dictionary<string, int>(StringComparer.Ordinal)
+            {
+                ["Application Event Log"] = eventsRead
+            });
     }
 
     private static Incident? ConvertRecord(EventRecord record)
@@ -164,5 +169,6 @@ public sealed class WindowsEventLogScanner : IIncidentScanner
         return Convert.ToHexString(hash)[..16];
     }
 }
+
 
 

@@ -1,41 +1,32 @@
-# Threat model и безопасные границы MVP
+# Threat model 0.2.0
 
-## Активы
+## Assets
 
-- Журналы Windows и локальные evidence-фрагменты.
-- Имена приложений, пути и hostname, которые могут раскрывать структуру машины.
-- История инцидентов в профиле пользователя.
-- Целостность интерфейса и результатов анализа.
+- Event Log entries, WER reports and evidence snippets.
+- Local incident history, user notes and profile settings.
+- Markdown reports selected by the user.
 
-## Границы доверия
+## Threats and controls
 
-1. WPF UI доверяет только typed DTO из ViewModel.
-2. ViewModel доверяет `IIncidentScanner` и `IIncidentStore`, но не выполняет shell-команды.
-3. Scanner читает Event Log через системный API и не пишет в него.
-4. Store пишет только в собственный каталог `%LocalAppData%\Tesselware\CrashDigest`.
-5. Внешняя сеть и telemetry отсутствуют.
+| Threat | Control |
+|---|---|
+| Arbitrary command execution from log text | No shell or process execution APIs |
+| Unauthorized system changes | Event Log and WER collectors are read-only, manifest is `asInvoker` |
+| Sensitive path leakage in export | Export is explicit, privacy note warns about evidence, redaction remains planned |
+| Corrupt local JSON | Load failures fall back to empty/default state |
+| Large WER archive | Directory enumeration is capped at 500 reports |
+| Unavailable or denied source | Per-source warning is shown and other sources continue |
+| User note persistence failure | Save errors become local status text, scan data remains readable |
+| Restore overwrites local state | Confirmation, automatic rollback archive and undo command |
+| Accidental destructive action | No registry/service/log deletion or auto-remediation exists |
 
-## Угрозы и меры
+## Data boundaries
 
-| Угроза | Риск | Мера MVP |
-|---|---|---|
-| Произвольный запуск команды через диагностический текст | выполнение кода | Shell и Process API не используются |
-| Elevation через манифест | расширение прав | `requestedExecutionLevel=asInvoker` |
-| Утечка персональных путей | раскрытие данных при экспорте | экспорт пока выключен, evidence ограничивается 600 символами |
-| Повреждённый локальный JSON | отказ интерфейса | ошибки чтения превращаются в пустую историю |
-| Огромный журнал | блокировка UI | чтение идёт в worker task, progress обновляется пакетами |
-| Некорректный формат EventRecord | ложное объяснение | неизвестные поля получают нейтральные значения и сохраняются как evidence |
-| Подмена локального файла | искажение истории | файл не является источником команд, результат можно пересканировать |
-| Сбой доступа к журналу | падение приложения | `UnauthorizedAccessException`, `EventLogException` показываются как warning |
+No network telemetry is sent. The app writes only its own JSON files and user-selected Markdown exports. Windows Event Log, WER files, services and registry are never modified.
 
-## Что сознательно не входит в MVP
+## Future hardening
 
-- Автоматическое исправление реестра, служб или драйверов.
-- Удаление журналов и dump-файлов.
-- Запуск PowerShell, CMD или внешних утилит.
-- Отправка диагностических данных в облако.
-- Принудительное повышение прав.
+- Redact paths and host identifiers in export preview.
+- Add signed binaries, SBOM and update integrity checks.
+- Add minidump parser with a separate read-only boundary.
 
-## Приёмка безопасности
-
-MVP считается безопасным для локального read-only сценария, если сканирование не меняет Event Log, не запускает процессы, работает без elevation, переживает недоступный журнал и не отправляет данные в сеть. Перед публичной сборкой нужно добавить SBOM, подпись бинарников, проверку целостности обновлений и redaction для экспорта.

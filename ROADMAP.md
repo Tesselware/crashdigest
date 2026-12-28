@@ -1,13 +1,13 @@
 # Roadmap
 
-## Сейчас: MVP 0.1
+## Сейчас: релиз 0.2.0
 
 - [x] WPF shell на .NET 8.
 - [x] Fluent-like light/dark theme.
 - [x] Навигация Overview, Incidents, Scans, Settings.
-- [x] Read-only Event Log scanner для Application Error и WER.
+- [x] Event Log и WER scanner с локальной историей.
 - [x] Прогресс, отмена и понятные предупреждения.
-- [x] Локальная JSON history.
+- [x] Локальная JSON history, профили, review state и заметки.
 - [x] Unit tests и CI-заготовка.
 
 ## Следующая итерация: evidence и безопасный экспорт
@@ -15,7 +15,7 @@
 - [ ] Добавить отдельную evidence timeline.
 - [ ] Реализовать redaction путей, hostname и командной строки.
 - [x] Экспорт Markdown выбранного инцидента через SaveFileDialog.
-- [ ] Поддержать WER reports из стандартных каталогов.
+- [x] Поддержать WER reports из стандартных каталогов.
 
 ## После MVP: точность анализа
 
@@ -30,5 +30,8 @@
 - [ ] Подписывать установщик.
 - [ ] Проверять обновления и целостность пакетов.
 - [ ] Добавить SBOM и regression tests для локализации.
+
+
+
 
 

@@ -1,31 +1,32 @@
-# Tesselware CrashDigest 0.1.0
-[Product page](https://tesselware.github.io/site/apps/crashdigest/) · [Latest release](https://github.com/Tesselware/crashdigest/releases/latest) · [Actions](https://github.com/Tesselware/crashdigest/actions)
+# Tesselware CrashDigest 0.2.0
 
+Локальный desktop-анализатор сбоев Windows и приложений. CrashDigest объединяет Application Event Log и Windows Error Reporting, сохраняет историю, позволяет отметить инцидент проверенным, добавить заметку и экспортировать локальный Markdown-отчёт.
 
-Премиальный локальный анализатор сбоев Windows и приложений. CrashDigest читает журнал `Application`, группирует события 1000/1001 и показывает пользователю короткое объяснение, faulting module и evidence.
+Продукт входит в линейку Tesselware Labs. Слоган бренда — «Open-source tools for a calmer Windows.»
 
-Продукт входит в временную линейку Tesselware Labs. Брендовый слоган — «Open-source tools for a calmer Windows.»
+## Возможности релиза
 
-## Что работает в MVP
-
-- Нативное WPF-приложение на .NET 8.
-- Fluent-like оболочка Windows 11 с русским интерфейсом.
-- Светлая и тёмная тема.
-- Read-only сканирование локального журнала Application за выбранный период 1, 7 или 30 дней.
-- Список инцидентов, поиск, detail pane и рабочая навигация.
+- WPF desktop UI на .NET 8 с Fluent-токенами Windows 11.
+- Светлая и тёмная тема, русский интерфейс, клавиатурные сочетания Ctrl+R, Ctrl+E, Ctrl+K и Escape.
+- Реальный Event Log scanner через `System.Diagnostics.Eventing.Reader`.
+- Реальный WER scanner для стандартных `Report.wer` каталогов Windows.
+- Профили «Быстрая проверка», «Неделя», «Только журнал» и «Глубокая проверка».
+- Фильтры по severity, приложению и тексту evidence.
+- Локальная история сканирований, review state и пользовательские заметки.
+- Backup/restore для incidents, settings и scan history с rollback и undo.
 - Markdown-экспорт выбранного инцидента через Save dialog.
-- Прогресс, отмена, предупреждение о доступе и безопасная обработка пустого журнала.
-- Локальная история в `%LocalAppData%\Tesselware\CrashDigest\incidents.json`.
-- Portable ZIP и исходник Inno Setup installer.
+- Прогресс по источникам, отмена, предупреждения доступа и устойчивые empty/error states.
+
+Сканирование системных источников остаётся read-only. Write-flow относится к локальной истории, настройкам, заметкам и экспорту отчётов. Автоматическое исправление Windows не выполняется.
 
 ## Требования
 
 - Windows 10 22H2 или Windows 11.
 - .NET 8 Desktop Runtime для framework-dependent запуска.
 - .NET 8 SDK для разработки и публикации.
-- Inno Setup 6 только для сборки `.exe` установщика.
+- Inno Setup 6 только для сборки установщика.
 
-WinUI 3 workload в среде отсутствует, поэтому MVP собран на WPF. UI-решения и границы сервисов оставлены так, чтобы позднее вынести представление в WinUI без замены scanner/store контрактов.
+WinUI 3 workload отсутствует в текущей среде, поэтому релиз собран на WPF. Контракты scanner/store изолированы от UI.
 
 ## Запуск
 
@@ -35,35 +36,34 @@ dotnet build .\CrashDigest.slnx
 dotnet run --project .\src\CrashDigest\CrashDigest.csproj
 ```
 
-## Проверка
+## Проверка и публикация
 
 ```powershell
 dotnet test .\CrashDigest.slnx --no-restore
-```
-
-## Публикация
-
-```powershell
 pwsh -File .\scripts\publish.ps1
 pwsh -File .\scripts\package.ps1
 pwsh -File .\scripts\build-installer.ps1
 ```
 
-Portable ZIP появится в `release/CrashDigest-0.1.0-win-x64-portable.zip`. Подробности находятся в [`installer/README.md`](installer/README.md) и [`release/README.md`](release/README.md).
+Portable ZIP появится в `release/CrashDigest-0.2.0-win-x64-portable.zip`.
+
+## Локальные данные
+
+- Инциденты — `%LocalAppData%\Tesselware\CrashDigest\incidents.json`.
+- Настройки профиля — `%LocalAppData%\Tesselware\CrashDigest\settings.json`.
+- История запусков — `%LocalAppData%\Tesselware\CrashDigest\scan-history.json`.
+- Сетевые запросы и telemetry отсутствуют.
+
+Evidence может содержать локальные пути и имя пользователя. Проверьте отчёт перед передачей третьим лицам.
 
 ## Документы
 
-- `src/CrashDigest` — приложение и сервисы.
-- `tests/CrashDigest.Tests` — MSTest.
-- `docs/architecture.md` — техническая архитектура.
-- `docs/ux-ui.md` — UX/UI и визуальные состояния.
+- `docs/architecture.md` — техническая архитектура и Windows API.
+- `docs/ux-ui.md` — интерфейс, состояния и доступность.
 - `docs/threat-model.md` — угрозы и безопасные границы.
-- `docs/visual-qa.md` — фактически выполненная visual QA.
-- `ROADMAP.md` — порядок следующих итераций.
-- `PRIVACY.md` — локальные данные и ограничения приватности.
+- `docs/visual-qa.md` — visual QA и ограничения DPI-проверки.
+- `RELEASE_NOTES.md` — изменения версии 0.2.0.
+- `PRIVACY.md` — локальные данные.
 - `LICENSE` — MIT License.
 
-## Безопасность
-
-MVP работает с `asInvoker`, не запускает shell-команды, не меняет службы, реестр, журналы или dump-файлы и не отправляет telemetry. Сканирование читает локальный Event Log. Перед публикацией отчёта проверьте evidence, так как redaction чувствительных путей пока не включён.
 

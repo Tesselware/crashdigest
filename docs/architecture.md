@@ -1,69 +1,46 @@
-# Техническая архитектура
+# CrashDigest architecture 0.2.0
 
-Статус: MVP 0.1  
-Продукт: Tesselware CrashDigest  
-Бренд: Tesselware Labs  
-Слоган: Open-source tools for a calmer Windows.
+## Runtime stack
 
-## Решение для среды
-
-WinUI 3 workload в текущей среде не установлен. Для runnable MVP выбран WPF на .NET 8. Интерфейс использует собственные Fluent-токены, Segoe UI Variable, Windows 11 spacing, лёгкие поверхности и поддержку светлой/тёмной темы. Такой fallback сохраняет нативный Windows desktop UI и не требует установки workload или внешнего UI-пакета.
-
-## Слои
+WinUI 3 workload недоступен в текущей среде, поэтому desktop UI собран на WPF .NET 8. Fluent-токены, Segoe UI Variable, Windows 11 spacing и light/dark resources остаются в XAML. Системные источники изолированы за typed interfaces.
 
 ```text
-WPF window and XAML views
-    ↓ data binding
-MainViewModel and commands
-    ↓ typed interfaces
-IIncidentScanner / IIncidentStore
-    ↓
-WindowsEventLogScanner / LocalIncidentStore
-    ↓
-Windows Event Log API / %LocalAppData% JSON
+WPF/XAML
+  ↓ bindings + commands
+MainViewModel
+  ↓
+CompositeIncidentScanner ── WindowsEventLogScanner ── EventLogReader
+                         └─ WerReportScanner ───────── Report.wer files
+  ↓
+LocalIncidentStore + LocalUserSettingsStore
+  ↓
+%LocalAppData%\Tesselware\CrashDigest
 ```
 
-- UI не вызывает системные API напрямую.
-- ViewModel управляет состояниями загрузки, отмены, ошибок, поиска и навигации.
-- Сервис сканирования выполняет только чтение журнала `Application`.
-- Локальное хранилище сохраняет максимум 500 нормализованных инцидентов в JSON под профилем текущего пользователя.
+## Collectors
 
-## Windows API и источники MVP
+`WindowsEventLogScanner` читает журнал `Application` через `EventLogQuery` и события 1000/1001. `WerReportScanner` читает `Report.wer` из локальных стандартных каталогов `ReportArchive` и `ReportQueue`. Оба collector работают без elevation и не изменяют источники.
 
-`System.Diagnostics.Eventing.Reader` используется через `EventLogQuery` и `EventLogReader` для событий 1000 и 1001 за последние семь дней. Эти события покрывают Application Error и Windows Error Reporting. `EventRecord.FormatDescription()` используется для локализованного текста доказательства, а регулярные выражения извлекают приложение, faulting module и exception code на английском и русском шаблонах.
+`CompositeIncidentScanner` объединяет результаты, дедуплицирует incident IDs, возвращает source breakdown и прогресс по источникам. WER можно отключить в профиле «Только журнал».
 
-Сканирование запускается без elevation. Если журнал недоступен, приложение показывает понятное предупреждение и не меняет политики доступа.
+## Local persistence
 
-## Модули
+- `incidents.json` хранит до 500 нормализованных инцидентов, включая `IsReviewed` и `UserNote`.
+- `LocalBackupService` создаёт zip backup трёх JSON-файлов, делает rollback перед restore и поддерживает undo.
+- `settings.json` хранит выбранный профиль, период, включение WER, историю и hotkeys.
+- `scan-history.json` хранит до 50 запусков с датой, scope, числом событий и статусом.
+- JSON-файлы не используются как источник команд и не запускают процессы.
 
-- `Models/Incident.cs` — нормализованная запись инцидента и UI-метки.
-- `Models/ScanResult.cs` — результат и прогресс сканирования.
-- `Services/WindowsEventLogScanner.cs` — read-only collector, дедупликация и ограничение evidence.
-- `Services/LocalIncidentStore.cs` — локальное JSON-хранилище.
-- `Services/IncidentReportExporter.cs` — локальный Markdown-экспорт выбранного incident.
-- `ViewModels/MainViewModel.cs` — состояние экрана и команды.
-- `Themes/LightTheme.xaml`, `Themes/DarkTheme.xaml` — Fluent-like tokens и контролы.
-- `MainWindow.xaml` — оболочка, overview, список инцидентов и детали.
+## User flows
 
-## Модель данных
+1. Overview запускает Ctrl+R или кнопку сканирования.
+2. Composite scanner читает Event Log и, если включено, WER.
+3. Пользователь фильтрует incidents по приложению, severity и тексту.
+4. Выбранный incident можно пометить проверенным, сохранить заметку и экспортировать Markdown.
+5. Scans показывает source breakdown и историю запусков.
+6. Settings меняет профиль, WER, history и hotkeys. Настройки сохраняются локально.
 
-`Incident` содержит `Id`, `OccurredAt`, `ApplicationName`, `ProcessName`, `EventId`, `FaultingModule`, `Severity`, `Summary`, `Source`, `ErrorCode` и короткий `Evidence`. ID вычисляется как SHA-256 от даты, приложения, события и модуля, поэтому повторное чтение одного события не создаёт дубликат.
+## Safety boundaries
 
-История MVP хранится в `%LocalAppData%\Tesselware\CrashDigest\incidents.json`. В файле нет произвольных команд и он не используется для запуска процессов.
-
-## Ограничения MVP
-
-- Поддерживается только журнал `Application` и события 1000/1001.
-- Анализ minidump, ETW и kernel dump пока не реализован.
-- Markdown-экспорт выбранного инцидента доступен через Save dialog. JSON и redaction остаются следующим шагом.
-- Парсер описаний рассчитан на стандартные англоязычные и русские поля событий. Неизвестный формат сохраняется в evidence без попытки догадки.
-- На тестовом компьютере результат зависит от наличия событий в журнале. Пустой журнал считается корректным состоянием.
-
-## Дальнейший план
-
-1. Добавить WER reports и безопасный redaction перед экспортом.
-2. Вынести правила классификации в отдельный `IIncidentClassifier`.
-3. Добавить поддержку minidump через отдельный read-only parser.
-4. Подключить автообновление и подпись установщика после стабилизации модели данных.
-
+Сканирование, чтение WER и просмотр evidence read-only. Write-flow ограничен локальными JSON, заметками и выбранным пользователем экспортом. Приложение не изменяет реестр, службы, Event Log, dump-файлы или права доступа. Поддержка minidump, ETW и auto-remediation остаётся отдельными будущими модулями.
 

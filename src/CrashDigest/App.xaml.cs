@@ -12,7 +12,17 @@ public partial class App : Application
         base.OnStartup(e);
         try
         {
-            var viewModel = new MainViewModel(new WindowsEventLogScanner(), new LocalIncidentStore());
+            var eventScanner = new WindowsEventLogScanner();
+            var werScanner = new WerReportScanner();
+            var compositeScanner = new CompositeIncidentScanner(eventScanner, werScanner);
+            var incidentStore = new LocalIncidentStore();
+            var settingsStore = new LocalUserSettingsStore();
+            var viewModel = new MainViewModel(
+                compositeScanner,
+                incidentStore,
+                settingsStore,
+                compositeScanner,
+                new LocalBackupService(incidentStore, settingsStore));
             var window = new MainWindow(viewModel);
             MainWindow = window;
             window.Show();
