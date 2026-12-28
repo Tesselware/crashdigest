@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Tesselware/.github/main/assets/tesselware-mark.svg" width="72" alt="Tesselware" />
+</p>
 # Tesselware CrashDigest 0.2.0
 
 Локальный desktop-анализатор сбоев Windows и приложений. CrashDigest объединяет Application Event Log и Windows Error Reporting, сохраняет историю, позволяет отметить инцидент проверенным, добавить заметку и экспортировать локальный Markdown-отчёт.
