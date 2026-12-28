@@ -1,4 +1,6 @@
 # Tesselware CrashDigest 0.1.0
+[Product page](https://tesselware.github.io/site/apps/crashdigest/) · [Latest release](https://github.com/Tesselware/crashdigest/releases/latest) · [Actions](https://github.com/Tesselware/crashdigest/actions)
+
 
 Премиальный локальный анализатор сбоев Windows и приложений. CrashDigest читает журнал `Application`, группирует события 1000/1001 и показывает пользователю короткое объяснение, faulting module и evidence.
 
@@ -64,3 +66,4 @@ Portable ZIP появится в `release/CrashDigest-0.1.0-win-x64-portable.zip
 ## Безопасность
 
 MVP работает с `asInvoker`, не запускает shell-команды, не меняет службы, реестр, журналы или dump-файлы и не отправляет telemetry. Сканирование читает локальный Event Log. Перед публикацией отчёта проверьте evidence, так как redaction чувствительных путей пока не включён.
+
